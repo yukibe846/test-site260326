@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>株式会社ブルースカイ | ITコンサルティング</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --blue-dark:   #0a2463;
+      --blue-mid:    #1e5baa;
+      --blue-light:  #3a8fe8;
+      --blue-pale:   #e8f2fd;
+      --white:       #ffffff;
+      --gray-light:  #f4f7fb;
+      --gray:        #8a99ad;
+      --text-dark:   #1a2535;
+      --text-mid:    #3d4f63;
+      --shadow-sm:   0 2px 12px rgba(30,91,170,.10);
+      --shadow-md:   0 6px 32px rgba(30,91,170,.15);
+      --shadow-lg:   0 16px 56px rgba(30,91,170,.18);
+      --radius:      12px;
+      --transition:  .3s cubic-bezier(.4,0,.2,1);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans JP', 'Inter', sans-serif;
+      color: var(--text-dark);
+      background: var(--white);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ─── HEADER ─────────────────────────────────────────── */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(255,255,255,.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(30,91,170,.08);
+      transition: box-shadow var(--transition);
+    }
+    header.scrolled { box-shadow: var(--shadow-sm); }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .logo-icon {
+      width: 40px; height: 40px;
+      background: linear-gradient(135deg, var(--blue-light), var(--blue-dark));
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .logo-icon svg { width: 22px; height: 22px; fill: white; }
+    .logo-text {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--blue-dark);
+      letter-spacing: .02em;
+    }
+    .logo-text span {
+      display: block;
+      font-size: .62rem;
+      font-weight: 400;
+      color: var(--gray);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    nav { display: flex; align-items: center; gap: 32px; }
+    nav a {
+      text-decoration: none;
+      font-size: .88rem;
+      font-weight: 500;
+      color: var(--text-mid);
+      letter-spacing: .04em;
+      position: relative;
+      transition: color var(--transition);
+    }
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0; right: 0;
+      height: 2px;
+      background: var(--blue-light);
+      transform: scaleX(0);
+      transition: transform var(--transition);
+    }
+    nav a:hover { color: var(--blue-mid); }
+    nav a:hover::after { transform: scaleX(1); }
+
+    .nav-cta {
+      background: linear-gradient(135deg, var(--blue-light), var(--blue-mid));
+      color: white !important;
+      padding: 10px 24px;
+      border-radius: 50px;
+      font-size: .85rem !important;
+      box-shadow: 0 4px 16px rgba(58,143,232,.35);
+      transition: transform var(--transition), box-shadow var(--transition) !important;
+    }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(58,143,232,.45) !important;
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 6px;
+      background: none;
+      border: none;
+    }
+    .hamburger span {
+      display: block;
+      width: 26px; height: 2px;
+      background: var(--blue-dark);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-nav {
+      display: none;
+      flex-direction: column;
+      gap: 0;
+      padding: 12px 0 16px;
+      border-top: 1px solid rgba(30,91,170,.08);
+      background: white;
+    }
+    .mobile-nav a {
+      display: block;
+      padding: 12px 24px;
+      font-size: .9rem;
+      font-weight: 500;
+      color: var(--text-mid);
+      text-decoration: none;
+      transition: background var(--transition), color var(--transition);
+    }
+    .mobile-nav a:hover { background: var(--blue-pale); color: var(--blue-mid); }
+    .mobile-nav .nav-cta {
+      margin: 8px 24px 0;
+      text-align: center;
+      border-radius: 50px;
+      color: white !important;
+      background: linear-gradient(135deg, var(--blue-light), var(--blue-mid));
+    }
+
+    /* ─── HERO ───────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1800&auto=format&fit=crop&q=80');
+      background-size: cover;
+      background-position: center;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg,
+        rgba(10,36,99,.82) 0%,
+        rgba(30,91,170,.68) 55%,
+        rgba(58,143,232,.40) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 120px 24px 100px;
+      width: 100%;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,.15);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,.25);
+      color: white;
+      font-size: .8rem;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 8px 18px;
+      border-radius: 50px;
+      margin-bottom: 28px;
+    }
+    .hero-badge-dot {
+      width: 6px; height: 6px;
+      background: #7dd3fc;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50% { opacity: .6; transform: scale(1.4); }
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.8rem);
+      font-weight: 700;
+      color: white;
+      line-height: 1.25;
+      letter-spacing: -.01em;
+      max-width: 700px;
+      margin-bottom: 24px;
+    }
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(90deg, #7dd3fc, #bae6fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-desc {
+      font-size: clamp(.95rem, 2vw, 1.15rem);
+      color: rgba(255,255,255,.82);
+      max-width: 520px;
+      margin-bottom: 40px;
+      line-height: 1.8;
+      font-weight: 300;
+    }
+
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: white;
+      color: var(--blue-dark);
+      font-weight: 700;
+      font-size: .95rem;
+      padding: 16px 32px;
+      border-radius: 50px;
+      text-decoration: none;
+      box-shadow: 0 8px 32px rgba(0,0,0,.2);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 40px rgba(0,0,0,.25);
+    }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,.12);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(255,255,255,.4);
+      color: white;
+      font-weight: 500;
+      font-size: .95rem;
+      padding: 16px 32px;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: background var(--transition), border-color var(--transition), transform var(--transition);
+    }
+    .btn-ghost:hover {
+      background: rgba(255,255,255,.2);
+      border-color: rgba(255,255,255,.6);
+      transform: translateY(-3px);
+    }
+
+    .hero-stats {
+      display: inline-flex;
+      gap: 0;
+      background: rgba(255,255,255,.1);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 20px;
+      overflow: hidden;
+      margin-top: 48px;
+    }
+    .hero-stat {
+      padding: 20px 40px;
+      text-align: center;
+      color: white;
+      border-right: 1px solid rgba(255,255,255,.15);
+    }
+    .hero-stat:last-child { border-right: none; }
+    .hero-stat-num {
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .hero-stat-label { font-size: .78rem; opacity: .75; letter-spacing: .05em; }
+
+    /* ─── SECTION COMMONS ────────────────────────────────── */
+    section { padding: 100px 24px; }
+    .container { max-width: 1200px; margin: 0 auto; }
+
+    .section-tag {
+      display: inline-block;
+      background: var(--blue-pale);
+      color: var(--blue-mid);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 50px;
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      font-weight: 700;
+      color: var(--blue-dark);
+      line-height: 1.3;
+      margin-bottom: 16px;
+    }
+    .section-desc {
+      font-size: 1rem;
+      color: var(--text-mid);
+      max-width: 540px;
+      line-height: 1.8;
+      font-weight: 300;
+    }
+    .section-header { margin-bottom: 56px; }
+
+    /* ─── SERVICES ───────────────────────────────────────── */
+    #services { background: var(--gray-light); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+    }
+
+    .service-card {
+      background: white;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .service-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .service-body { padding: 28px; }
+
+    .service-icon {
+      width: 48px; height: 48px;
+      background: var(--blue-pale);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 16px;
+    }
+    .service-icon svg { width: 24px; height: 24px; stroke: var(--blue-mid); fill: none; stroke-width: 1.8; }
+
+    .service-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--blue-dark);
+      margin-bottom: 10px;
+    }
+    .service-card p {
+      font-size: .9rem;
+      color: var(--text-mid);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    .service-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 20px;
+      font-size: .85rem;
+      font-weight: 600;
+      color: var(--blue-mid);
+      text-decoration: none;
+      transition: gap var(--transition), color var(--transition);
+    }
+    .service-link:hover { gap: 10px; color: var(--blue-light); }
+    .service-link svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+    /* ─── FEATURES STRIP ─────────────────────────────────── */
+    .features {
+      background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue-mid) 100%);
+      padding: 80px 24px;
+    }
+    .features-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 40px;
+    }
+    .feature-item { text-align: center; color: white; }
+    .feature-icon-wrap {
+      width: 64px; height: 64px;
+      background: rgba(255,255,255,.12);
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 16px;
+    }
+    .feature-icon-wrap svg { width: 32px; height: 32px; stroke: white; fill: none; stroke-width: 1.6; }
+    .feature-item h4 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+    .feature-item p { font-size: .85rem; opacity: .75; font-weight: 300; line-height: 1.6; }
+
+    /* ─── ABOUT ──────────────────────────────────────────── */
+    #about { background: white; }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-img-wrap {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+    .about-img-wrap img {
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+      display: block;
+    }
+    .about-img-badge {
+      position: absolute;
+      bottom: 28px; left: 28px;
+      background: white;
+      border-radius: 14px;
+      padding: 16px 24px;
+      box-shadow: var(--shadow-md);
+    }
+    .about-img-badge strong {
+      display: block;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--blue-dark);
+      line-height: 1;
+    }
+    .about-img-badge span { font-size: .8rem; color: var(--gray); }
+
+    .about-content .section-tag { margin-bottom: 12px; }
+
+    .about-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 36px;
+    }
+    .about-table tr { border-bottom: 1px solid rgba(30,91,170,.08); }
+    .about-table tr:first-child { border-top: 1px solid rgba(30,91,170,.08); }
+    .about-table th {
+      padding: 16px 0;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--blue-mid);
+      text-align: left;
+      letter-spacing: .04em;
+      width: 36%;
+      vertical-align: top;
+    }
+    .about-table td {
+      padding: 16px 0 16px 16px;
+      font-size: .9rem;
+      color: var(--text-mid);
+      font-weight: 300;
+      line-height: 1.7;
+    }
+
+    /* ─── CONTACT ────────────────────────────────────────── */
+    #contact { background: var(--gray-light); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .contact-info h3 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--blue-dark);
+      margin-bottom: 16px;
+    }
+    .contact-info p {
+      font-size: .9rem;
+      color: var(--text-mid);
+      line-height: 1.8;
+      font-weight: 300;
+      margin-bottom: 32px;
+    }
+
+    .contact-detail {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 20px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+    .contact-item-icon {
+      width: 40px; height: 40px;
+      background: var(--blue-pale);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .contact-item-icon svg { width: 20px; height: 20px; stroke: var(--blue-mid); fill: none; stroke-width: 1.8; }
+    .contact-item-text strong {
+      display: block;
+      font-size: .75rem;
+      font-weight: 700;
+      color: var(--gray);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    .contact-item-text span { font-size: .92rem; color: var(--text-dark); font-weight: 500; }
+
+    /* Form */
+    .contact-form {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: var(--shadow-md);
+    }
+    .form-group { margin-bottom: 20px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group label {
+      display: block;
+      font-size: .8rem;
+      font-weight: 700;
+      color: var(--blue-dark);
+      letter-spacing: .04em;
+      margin-bottom: 8px;
+    }
+    .form-group label .req { color: var(--blue-light); margin-left: 4px; }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 13px 16px;
+      border: 1.5px solid rgba(30,91,170,.15);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: .9rem;
+      color: var(--text-dark);
+      background: var(--gray-light);
+      transition: border-color var(--transition), background var(--transition), box-shadow var(--transition);
+      outline: none;
+      appearance: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--blue-light);
+      background: white;
+      box-shadow: 0 0 0 3px rgba(58,143,232,.12);
+    }
+    .form-group textarea { height: 130px; resize: vertical; }
+    .form-group select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238a99ad' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 40px;
+      cursor: pointer;
+    }
+
+    .form-submit {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, var(--blue-light), var(--blue-mid));
+      color: white;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      letter-spacing: .04em;
+      box-shadow: 0 8px 24px rgba(58,143,232,.35);
+      transition: transform var(--transition), box-shadow var(--transition);
+      margin-top: 8px;
+    }
+    .form-submit:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 36px rgba(58,143,232,.45);
+    }
+
+    /* ─── FOOTER ─────────────────────────────────────────── */
+    footer {
+      background: var(--blue-dark);
+      color: white;
+      padding: 64px 24px 32px;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.8fr 1fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+      margin-bottom: 36px;
+    }
+    .footer-brand .logo-text { color: white; }
+    .footer-brand .logo-text span { color: rgba(255,255,255,.5); }
+    .footer-brand p {
+      font-size: .85rem;
+      opacity: .65;
+      line-height: 1.8;
+      font-weight: 300;
+      margin-top: 16px;
+    }
+
+    .footer-col h5 {
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      opacity: .5;
+      margin-bottom: 18px;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul li a {
+      text-decoration: none;
+      color: rgba(255,255,255,.7);
+      font-size: .88rem;
+      font-weight: 300;
+      transition: color var(--transition);
+    }
+    .footer-col ul li a:hover { color: white; }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-bottom p { font-size: .82rem; opacity: .45; }
+    .footer-socials { display: flex; gap: 12px; }
+    .social-link {
+      width: 36px; height: 36px;
+      background: rgba(255,255,255,.08);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none;
+      transition: background var(--transition);
+    }
+    .social-link:hover { background: rgba(255,255,255,.18); }
+    .social-link svg { width: 16px; height: 16px; fill: rgba(255,255,255,.7); }
+
+    /* ─── SCROLL TO TOP ──────────────────────────────────── */
+    .scroll-top {
+      position: fixed;
+      bottom: 32px; right: 32px;
+      width: 48px; height: 48px;
+      background: linear-gradient(135deg, var(--blue-light), var(--blue-mid));
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity var(--transition), transform var(--transition);
+      z-index: 999;
+      border: none;
+    }
+    .scroll-top.visible { opacity: 1; transform: translateY(0); }
+    .scroll-top svg { width: 20px; height: 20px; stroke: white; fill: none; stroke-width: 2.5; }
+
+    /* ─── ANIMATIONS ─────────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .about-grid { grid-template-columns: 1fr; gap: 48px; }
+      .about-img-wrap img { height: 320px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 36px; }
+    }
+
+    @media (max-width: 700px) {
+      nav { display: none; }
+      .hamburger { display: flex; }
+      .mobile-nav.open { display: flex; }
+
+      section { padding: 72px 20px; }
+
+      .hero-stats {
+        flex-wrap: wrap;
+        border-radius: 16px;
+        justify-content: center;
+      }
+      .hero-stat {
+        padding: 16px 24px;
+        border-right: none;
+        border-bottom: 1px solid rgba(255,255,255,.15);
+        width: 50%;
+      }
+      .hero-stat:nth-last-child(-n+2) { border-bottom: none; }
+
+      .form-row { grid-template-columns: 1fr; }
+      .contact-form { padding: 28px 20px; }
+
+      .footer-top { grid-template-columns: 1fr; gap: 28px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+
+    @media (max-width: 500px) {
+      .hero h1 { font-size: 1.8rem; }
+      .hero-btns { flex-direction: column; }
+      .btn-primary, .btn-ghost { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── HEADER ─── -->
+<header id="header">
+  <div class="header-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24"><path d="M2 12C2 6.48 6.48 2 12 2s10 4.48 10 10-4.48 10-10 10S2 17.52 2 12zm4.5 0c0 3.03 2.47 5.5 5.5 5.5s5.5-2.47 5.5-5.5S15.03 6.5 12 6.5 6.5 8.97 6.5 12z"/></svg>
+      </div>
+      <div class="logo-text">
+        株式会社ブルースカイ
+        <span>Blue Sky Co., Ltd.</span>
+      </div>
+    </a>
+
+    <nav>
+      <a href="#services">サービス</a>
+      <a href="#about">会社概要</a>
+      <a href="#contact">お問い合わせ</a>
+      <a href="#contact" class="nav-cta">無料相談</a>
+    </nav>
+
+    <button class="hamburger" id="hamburger" aria-label="メニュー">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-nav" id="mobile-nav">
+    <a href="#services" onclick="closeMobileNav()">サービス</a>
+    <a href="#about" onclick="closeMobileNav()">会社概要</a>
+    <a href="#contact" onclick="closeMobileNav()">お問い合わせ</a>
+    <a href="#contact" class="nav-cta" onclick="closeMobileNav()">無料相談</a>
+  </div>
+</header>
+
+<!-- ─── HERO ─── -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      ITコンサルティング &amp; デジタル変革
+    </div>
+    <h1>
+      未来のビジネスを、<br>
+      <em>テクノロジー</em>で<br>
+      切り拓く。
+    </h1>
+    <p class="hero-desc">
+      株式会社ブルースカイは、企業のデジタルトランスフォーメーションを戦略立案からシステム導入・運用まで、一気通貫でご支援するITコンサルティングファームです。
+    </p>
+    <div class="hero-btns">
+      <a href="#services" class="btn-primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+        サービスを見る
+      </a>
+      <a href="#contact" class="btn-ghost">
+        無料相談を申し込む
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+      </a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">250<span style="font-size:1.2rem">+</span></div>
+        <div class="hero-stat-label">支援企業数</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">15<span style="font-size:1.2rem">年</span></div>
+        <div class="hero-stat-label">業界経験</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">98<span style="font-size:1.2rem">%</span></div>
+        <div class="hero-stat-label">顧客満足度</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">50<span style="font-size:1.2rem">+</span></div>
+        <div class="hero-stat-label">専門コンサルタント</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SERVICES ─── -->
+<section id="services">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Services</span>
+      <h2 class="section-title">私たちのサービス</h2>
+      <p class="section-desc">お客様の課題に合わせた多彩なITコンサルティングサービスをご提供します。</p>
+    </div>
+    <div class="services-grid">
+
+      <div class="service-card reveal">
+        <img class="service-img"
+          src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=800&auto=format&fit=crop&q=80"
+          alt="DX戦略コンサルティング">
+        <div class="service-body">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          </div>
+          <h3>DX戦略コンサルティング</h3>
+          <p>経営層とともにデジタル変革の全体像を設計し、ロードマップの策定から推進体制の構築まで伴走支援します。</p>
+          <a href="#contact" class="service-link">
+            詳しく見る
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="service-card reveal">
+        <img class="service-img"
+          src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&auto=format&fit=crop&q=80"
+          alt="システム開発・導入">
+        <div class="service-body">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </div>
+          <h3>システム開発・導入支援</h3>
+          <p>業務要件の整理から要件定義、システム開発、品質保証、リリース後の安定運用まで一括してサポートします。</p>
+          <a href="#contact" class="service-link">
+            詳しく見る
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="service-card reveal">
+        <img class="service-img"
+          src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=800&auto=format&fit=crop&q=80"
+          alt="データ活用・AI導入">
+        <div class="service-body">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+          </div>
+          <h3>データ活用・AI導入</h3>
+          <p>データ基盤の構築から分析・可視化、機械学習・生成AI活用まで、データドリブンな経営を実現します。</p>
+          <a href="#contact" class="service-link">
+            詳しく見る
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="service-card reveal">
+        <img class="service-img"
+          src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=800&auto=format&fit=crop&q=80"
+          alt="クラウド移行">
+        <div class="service-body">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+          </div>
+          <h3>クラウド移行・最適化</h3>
+          <p>オンプレミス環境からクラウドへのマイグレーションを安全・迅速に実現し、コスト最適化と可用性向上を支援します。</p>
+          <a href="#contact" class="service-link">
+            詳しく見る
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="service-card reveal">
+        <img class="service-img"
+          src="https://images.unsplash.com/photo-1614064641938-3bbee52942c7?w=800&auto=format&fit=crop&q=80"
+          alt="サイバーセキュリティ">
+        <div class="service-body">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>サイバーセキュリティ対策</h3>
+          <p>リスクアセスメントからセキュリティポリシー策定、インシデント対応まで、企業の情報資産を守ります。</p>
+          <a href="#contact" class="service-link">
+            詳しく見る
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="service-card reveal">
+        <img class="service-img"
+          src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&auto=format&fit=crop&q=80"
+          alt="IT人材育成">
+        <div class="service-body">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3>IT人材育成・組織変革</h3>
+          <p>DXを内製化する人材を育成するカリキュラム設計から研修実施、アジャイル組織への変革まで幅広く支援します。</p>
+          <a href="#contact" class="service-link">
+            詳しく見る
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── FEATURES STRIP ─── -->
+<div class="features">
+  <div class="features-grid">
+    <div class="feature-item reveal">
+      <div class="feature-icon-wrap">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+      </div>
+      <h4>スピーディな対応</h4>
+      <p>初回ご相談から最短3営業日でご提案。迅速なレスポンスで機会損失を防ぎます。</p>
+    </div>
+    <div class="feature-item reveal">
+      <div class="feature-icon-wrap">
+        <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      </div>
+      <h4>実績ある方法論</h4>
+      <p>250社以上の支援実績から体系化した独自フレームワークで確実な成果を実現します。</p>
+    </div>
+    <div class="feature-item reveal">
+      <div class="feature-icon-wrap">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <h4>安心のセキュリティ</h4>
+      <p>ISO 27001認証取得。お客様の大切な情報を最高水準のセキュリティで守ります。</p>
+    </div>
+    <div class="feature-item reveal">
+      <div class="feature-icon-wrap">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
+      <h4>専門家チーム</h4>
+      <p>業界平均15年以上の経験を持つコンサルタントが、お客様専任チームを編成します。</p>
+    </div>
+  </div>
+</div>
+
+<!-- ─── ABOUT ─── -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-wrap reveal">
+        <img
+          src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=900&auto=format&fit=crop&q=80"
+          alt="株式会社ブルースカイ オフィス">
+        <div class="about-img-badge">
+          <strong>2010</strong>
+          <span>年設立</span>
+        </div>
+      </div>
+      <div class="about-content reveal">
+        <span class="section-tag">About Us</span>
+        <h2 class="section-title">会社概要</h2>
+        <p class="section-desc">
+          「テクノロジーで日本のビジネスを変える」というミッションのもと、ITコンサルティングのプロフェッショナル集団として、お客様のデジタル変革を全力でご支援しています。
+        </p>
+        <table class="about-table">
+          <tr>
+            <th>会社名</th>
+            <td>株式会社ブルースカイ</td>
+          </tr>
+          <tr>
+            <th>設立</th>
+            <td>2010年4月1日</td>
+          </tr>
+          <tr>
+            <th>資本金</th>
+            <td>5,000万円</td>
+          </tr>
+          <tr>
+            <th>代表取締役</th>
+            <td>山田 蒼太</td>
+          </tr>
+          <tr>
+            <th>従業員数</th>
+            <td>120名（2026年3月現在）</td>
+          </tr>
+          <tr>
+            <th>所在地</th>
+            <td>〒100-0005<br>東京都千代田区丸の内1-1-1<br>ブルースカイビル 15F</td>
+          </tr>
+          <tr>
+            <th>事業内容</th>
+            <td>ITコンサルティング、システム開発・導入支援、デジタルトランスフォーメーション推進、データ活用・AI導入支援</td>
+          </tr>
+          <tr>
+            <th>認証・資格</th>
+            <td>ISO 27001認証取得 / プライバシーマーク取得</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACT ─── -->
+<section id="contact">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Contact</span>
+      <h2 class="section-title">お問い合わせ</h2>
+      <p class="section-desc">ご相談・ご質問はお気軽にお寄せください。専門のコンサルタントが丁寧にご対応いたします。</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <h3>まずはお気軽に<br>ご相談ください</h3>
+        <p>初回相談は無料です。お客様の課題や目標をお聞きし、最適なソリューションをご提案します。</p>
+        <div class="contact-detail">
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42 2 2 0 0 1 3.6 1.24h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.12 6.12l.95-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.92 16.92z"/></svg>
+            </div>
+            <div class="contact-item-text">
+              <strong>電話番号</strong>
+              <span>03-1234-5678</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div class="contact-item-text">
+              <strong>メールアドレス</strong>
+              <span>info@bluesky.co.jp</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div class="contact-item-text">
+              <strong>所在地</strong>
+              <span>東京都千代田区丸の内1-1-1</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+            </div>
+            <div class="contact-item-text">
+              <strong>受付時間</strong>
+              <span>平日 9:00〜18:00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form reveal">
+        <form onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>お名前<span class="req">*</span></label>
+              <input type="text" placeholder="山田 太郎" required>
+            </div>
+            <div class="form-group">
+              <label>会社名</label>
+              <input type="text" placeholder="株式会社〇〇">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>メールアドレス<span class="req">*</span></label>
+              <input type="email" placeholder="example@company.co.jp" required>
+            </div>
+            <div class="form-group">
+              <label>電話番号</label>
+              <input type="tel" placeholder="03-0000-0000">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>ご相談内容<span class="req">*</span></label>
+            <select required>
+              <option value="" disabled selected>お選びください</option>
+              <option>DX戦略コンサルティング</option>
+              <option>システム開発・導入支援</option>
+              <option>データ活用・AI導入</option>
+              <option>クラウド移行・最適化</option>
+              <option>サイバーセキュリティ対策</option>
+              <option>IT人材育成・組織変革</option>
+              <option>その他</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>メッセージ<span class="req">*</span></label>
+            <textarea placeholder="ご相談内容を具体的にご記入ください。" required></textarea>
+          </div>
+          <button type="submit" class="form-submit">送信する &nbsp;→</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <div class="logo-icon">
+            <svg viewBox="0 0 24 24"><path d="M2 12C2 6.48 6.48 2 12 2s10 4.48 10 10-4.48 10-10 10S2 17.52 2 12zm4.5 0c0 3.03 2.47 5.5 5.5 5.5s5.5-2.47 5.5-5.5S15.03 6.5 12 6.5 6.5 8.97 6.5 12z"/></svg>
+          </div>
+          <div class="logo-text">
+            株式会社ブルースカイ
+            <span>Blue Sky Co., Ltd.</span>
+          </div>
+        </a>
+        <p>テクノロジーで日本のビジネスを変える。企業のデジタル変革を一気通貫でご支援するITコンサルティングファームです。</p>
+      </div>
+      <div class="footer-col">
+        <h5>サービス</h5>
+        <ul>
+          <li><a href="#services">DX戦略コンサルティング</a></li>
+          <li><a href="#services">システム開発・導入</a></li>
+          <li><a href="#services">データ活用・AI導入</a></li>
+          <li><a href="#services">クラウド移行</a></li>
+          <li><a href="#services">セキュリティ対策</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>会社情報</h5>
+        <ul>
+          <li><a href="#about">会社概要</a></li>
+          <li><a href="#about">代表メッセージ</a></li>
+          <li><a href="#about">採用情報</a></li>
+          <li><a href="#about">ニュース</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>サポート</h5>
+        <ul>
+          <li><a href="#contact">お問い合わせ</a></li>
+          <li><a href="#contact">無料相談</a></li>
+          <li><a href="#">プライバシーポリシー</a></li>
+          <li><a href="#">利用規約</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 株式会社ブルースカイ. All Rights Reserved.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-link" aria-label="Twitter">
+          <svg viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53A4.48 4.48 0 0 0 22.5 1.64a9 9 0 0 1-2.88 1.1A4.52 4.52 0 0 0 16.11 1a4.48 4.48 0 0 0-4.48 4.48c0 .35.04.69.11 1.02A12.74 12.74 0 0 1 2.4 2.22a4.48 4.48 0 0 0 1.39 5.98 4.45 4.45 0 0 1-2.03-.56v.06a4.48 4.48 0 0 0 3.59 4.39 4.5 4.5 0 0 1-2.02.08 4.48 4.48 0 0 0 4.18 3.11A9 9 0 0 1 1 19.54a12.72 12.72 0 0 0 6.88 2.02c8.26 0 12.77-6.84 12.77-12.77l-.01-.58A9.11 9.11 0 0 0 23 3z"/></svg>
+        </a>
+        <a href="#" class="social-link" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <a href="#" class="social-link" aria-label="Facebook">
+          <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ─── SCROLL TOP ─── -->
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="トップへ">
+  <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<script>
+  // Header shadow on scroll
+  const header = document.getElementById('header');
+  const scrollTopBtn = document.getElementById('scrollTop');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 20);
+    scrollTopBtn.classList.toggle('visible', window.scrollY > 400);
+  });
+
+  // Mobile nav
+  const hamburger = document.getElementById('hamburger');
+  const mobileNav = document.getElementById('mobile-nav');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileNav.classList.toggle('open');
+  });
+  function closeMobileNav() {
+    hamburger.classList.remove('open');
+    mobileNav.classList.remove('open');
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, (entry.target.dataset.delay || 0));
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  // Stagger siblings
+  document.querySelectorAll('.services-grid, .features-grid, .contact-detail').forEach(grid => {
+    Array.from(grid.children).forEach((child, i) => {
+      if (child.classList.contains('reveal')) child.dataset.delay = i * 100;
+    });
+  });
+
+  reveals.forEach(el => observer.observe(el));
+
+  // Form submit
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.form-submit');
+    btn.textContent = '送信完了！ありがとうございました';
+    btn.style.background = 'linear-gradient(135deg, #22c55e, #16a34a)';
+    btn.disabled = true;
+  }
+</script>
+</body>
+</html>
